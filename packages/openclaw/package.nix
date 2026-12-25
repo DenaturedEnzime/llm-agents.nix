@@ -45,19 +45,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openclaw";
-  version = "2026.12.18";
+  version = "2026.12.20";
 
   src = fetchFromGitHub {
     owner = "openclaw";
     repo = "openclaw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RNqPksTLZe+ZaGNObCt88P9kTUiAwEuwHmZX1Xc3RPE=";
+    hash = "sha256-qg0ZG2qR34VmzB4v58ph6Yy+U6IgenVVGOPe+oADQkQ=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    hash = "sha256-UCZTBFYYmqiJzc+ucMIKz2zQ1jP4cE65L+8+dr7DLjQ=";
+    hash = "sha256-I2K7GOWAPR44O68NvPFK5S388/ImOtzfjCWql2x7NKQ=";
     fetcherVersion = 3;
     prePnpmInstall = stripPatchedDeps;
   };
